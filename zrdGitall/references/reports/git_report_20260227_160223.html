@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git 代码统计报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .timestamp {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .chart-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            height: 400px;
+            position: relative;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .rank {
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Git 代码统计报告</h1>
+        <p class="timestamp">生成时间: 2026-02-27 16:02:23</p>
+
+        <!-- 1. Top 10 统计 -->
+        <div class="section">
+            <h2 class="section-title">1. Top 10 代码贡献排行</h2>
+            <div class="grid">
+<div class="chart-card"><h3>Top 10 修改文件数</h3>
+    <div class="chart-container">
+        <canvas id="chart_files"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById("chart_files"), {
+            type: 'bar',
+            data: {
+                labels: ['liuzibo', 'wangxin', 'zrd', 'wanggh', 'dingyaodong', 'DESKTOP-C9SIDAB\dell', 'huangCheng', 'chaishengjie'],
+                datasets: [{
+                    label: '文件数',
+                    data: [100, 54, 49, 44, 35, 29, 7, 3],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '修改文件数排行',
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    <table><tr><th>排名</th><th>姓名</th><th>修改文件数</th></tr><tr><td class="rank">1</td><td>liuzibo</td><td>100</td></tr><tr><td class="rank">2</td><td>wangxin</td><td>54</td></tr><tr><td class="rank">3</td><td>zrd</td><td>49</td></tr><tr><td class="rank">4</td><td>wanggh</td><td>44</td></tr><tr><td class="rank">5</td><td>dingyaodong</td><td>35</td></tr><tr><td class="rank">6</td><td>DESKTOP-C9SIDAB\dell</td><td>29</td></tr><tr><td class="rank">7</td><td>huangCheng</td><td>7</td></tr><tr><td class="rank">8</td><td>chaishengjie</td><td>3</td></tr></table></div><div class="chart-card"><h3>Top 10 提交次数</h3>
+    <div class="chart-container">
+        <canvas id="chart_commits"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById("chart_commits"), {
+            type: 'bar',
+            data: {
+                labels: ['zrd', 'liuzibo', 'wanggh', 'DESKTOP-C9SIDAB\dell', 'wangxin', 'dingyaodong', 'huangCheng', 'chaishengjie'],
+                datasets: [{
+                    label: '提交次数',
+                    data: [21, 12, 12, 6, 4, 3, 1, 1],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '提交次数排行',
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    <table><tr><th>排名</th><th>姓名</th><th>提交次数</th></tr><tr><td class="rank">1</td><td>zrd</td><td>21</td></tr><tr><td class="rank">2</td><td>liuzibo</td><td>12</td></tr><tr><td class="rank">3</td><td>wanggh</td><td>12</td></tr><tr><td class="rank">4</td><td>DESKTOP-C9SIDAB\dell</td><td>6</td></tr><tr><td class="rank">5</td><td>wangxin</td><td>4</td></tr><tr><td class="rank">6</td><td>dingyaodong</td><td>3</td></tr><tr><td class="rank">7</td><td>huangCheng</td><td>1</td></tr><tr><td class="rank">8</td><td>chaishengjie</td><td>1</td></tr></table></div><div class="chart-card"><h3>Top 10 有效代码行数</h3>
+    <div class="chart-container">
+        <canvas id="chart_lines"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById("chart_lines"), {
+            type: 'bar',
+            data: {
+                labels: ['liuzibo', 'wangxin', 'dingyaodong', 'wanggh', 'chaishengjie', 'DESKTOP-C9SIDAB\dell', 'zrd', 'huangCheng'],
+                datasets: [{
+                    label: '有效代码行数',
+                    data: [1167, 928, 364, 350, 336, 308, 197, 19],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '有效代码行数排行',
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    <table><tr><th>排名</th><th>姓名</th><th>有效代码行数</th></tr><tr><td class="rank">1</td><td>liuzibo</td><td>1167</td></tr><tr><td class="rank">2</td><td>wangxin</td><td>928</td></tr><tr><td class="rank">3</td><td>dingyaodong</td><td>364</td></tr><tr><td class="rank">4</td><td>wanggh</td><td>350</td></tr><tr><td class="rank">5</td><td>chaishengjie</td><td>336</td></tr><tr><td class="rank">6</td><td>DESKTOP-C9SIDAB\dell</td><td>308</td></tr><tr><td class="rank">7</td><td>zrd</td><td>197</td></tr><tr><td class="rank">8</td><td>huangCheng</td><td>19</td></tr></table></div></div>
+        <div class="section">
+            <h2 class="section-title">2. 最近15天有效代码行数趋势</h2>
+            <div class="grid-1">
+<div class="chart-card">
+    <div class="chart-container">
+        <canvas id="chart_daily"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById("chart_daily"), {
+            type: 'bar',
+            data: {
+                labels: ['02-24', '02-25', '02-26', '02-27'],
+                datasets: [{
+                    label: '有效代码行数',
+                    data: [115, 332, 1711, 1511],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '最近15天每日有效代码行数',
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    </div></div>
+        <div class="section">
+            <h2 class="section-title">3. 当天代码提交情况</h2>
+            <div class="grid-2">
+<div class="chart-card"><h3>今日总代码量排行</h3>
+    <div class="chart-container">
+        <canvas id="chart_today_lines"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById("chart_today_lines"), {
+            type: 'bar',
+            data: {
+                labels: ['wangxin', 'liuzibo', 'dingyaodong', 'wanggh', 'zrd', 'DESKTOP-C9SIDAB\dell'],
+                datasets: [{
+                    label: '总代码行数',
+                    data: [862, 483, 457, 162, 86, 63],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '今日总代码量',
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    </div><div class="chart-card"><h3>今日提交次数排行</h3>
+    <div class="chart-container">
+        <canvas id="chart_today_commits"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById("chart_today_commits"), {
+            type: 'bar',
+            data: {
+                labels: ['wangxin', 'liuzibo', 'dingyaodong', 'wanggh', 'zrd', 'DESKTOP-C9SIDAB\dell'],
+                datasets: [{
+                    label: '提交次数',
+                    data: [2, 1, 2, 3, 4, 1],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '今日提交次数',
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    </div></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

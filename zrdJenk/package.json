@@ -1,0 +1,11 @@
+{
+  "name": "@ai-labs-claude-skills/zrd-jenk",
+  "version": "1.0.0",
+  "description": "zrdJenk - Jenkins 构建触发工具",
+  "main": "index.js",
+  "files": [
+    "."
+  ],
+  "license": "MIT",
+  "author": "周润德"
+}

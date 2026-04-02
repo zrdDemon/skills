@@ -1,0 +1,65 @@
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Build outputs
+dist/
+build/
+target/
+*.class
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# MinIO uploader temp files
+minio-uploader/temp/
+minio-uploader/uploads/
+
+# Local config
+*.local.*
+local.properties
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# npm debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
