@@ -1,6 +1,6 @@
 ---
 name: zrdGitall
-description: 批量更新多个 Git 仓库并将当前分支的改动信息写入数据库。支持自动检测分支、自定义日期范围统计（如从2026-02-02到今天）、多仓库并行处理。
+description: Batch update multiple Git repositories and write commit statistics to database. Supports auto-branch detection, custom date range queries, and parallel repository processing.
 ---
 
 # zrdGitall

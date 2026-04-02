@@ -1,6 +1,6 @@
 ---
 name: zrdDm
-description: 达梦数据库(Dameng Database)操作工具集。支持：(1) 导出表结构到Markdown（如INFRA_开头的表）(2) 生成建表/新增字段SQL（保持公共字段一致、主键为ID、字段大写）(3) 执行SQL（禁止DELETE和DROP操作）。默认连接DAM_CLOUD模式。
+description: Dameng Database operations toolkit. Supports: (1) Export table structures to Markdown, (2) Generate CREATE/ALTER TABLE SQL with common fields, (3) Execute SQL (DELETE/DROP blocked). Default connection to DAM_CLOUD schema.
 ---
 
 # 达梦数据库操作工具 (zrdDm)

@@ -1,54 +1,54 @@
-# locSw Skill
+---
+name: locSw
+description: Get Swagger API documentation information. Search for API endpoints by keyword, list all endpoints by module, and get detailed request/response parameters. Supports filtering by HTTP method.
+---
 
-获取 Swagger API 文档信息的工具。
+# locSw - Swagger API Documentation Tool
 
-## 使用场景
+## Quick Start
 
-当你需要：
-- 查找特定接口的详细信息
-- 列出某个模块的所有接口
-- 获取接口的请求参数、响应参数等详细信息
+```bash
+# Search for endpoints by keyword
+@locSw <module> <keyword> [method]
 
-## 使用方法
-
-### 搜索特定接口
-
-```
-@locSw <模块类型> <搜索关键词> [请求方式]
+# List all endpoints in a module
+@locSw <module> --list [path-prefix]
 ```
 
-示例：
-- `@locSw digital asset-audit` - 搜索 digital 模块中包含 "asset-audit" 的接口
-- `@locSw wood user get` - 搜索 wood 模块中包含 "user" 的 GET 接口
-- `@locSw digital objection put` - 搜索 digital 模块中包含 "objection" 的 PUT 接口
+## Usage Patterns
 
-**支持的请求方式**：
-- `get` - GET 请求
-- `post` - POST 请求
-- `put` - PUT 请求
-- `delete` - DELETE 请求
-- `patch` - PATCH 请求
+### Search Specific Endpoint
 
-### 列出所有接口
-
-```
-@locSw <模块类型> --list [路径前缀]
+```bash
+@locSw digital asset-audit
+@locSw wood user get
+@locSw digital objection put
 ```
 
-示例：
-- `@locSw digital --list` - 列出 digital 模块的所有接口
-- `@locSw digital --list /damp-app-api` - 列出 digital 模块中以 /damp-app-api 开头的接口
+### List All Endpoints
 
-## 支持的模块类型
+```bash
+@locSw digital --list
+@locSw digital --list /damp-app-api
+```
 
-- `digital` - 数字资产模块
-- `wood` - 木业模块
-- `cultural` - 文化模块
-- 等等...（根据实际的模块类型）
+## Supported HTTP Methods
 
-## 输出格式
+- `get` - GET requests
+- `post` - POST requests
+- `put` - PUT requests
+- `delete` - DELETE requests
+- `patch` - PATCH requests
 
-### 搜索接口输出
+## Supported Module Types
+
+- `digital` - Digital asset module
+- `wood` - Wood industry module
+- `cultural` - Cultural module
+
+## Output Format
+
+### Search Result
 
 ```markdown
 **接口地址**: `/admin-api/digital/asset-audit/page`
@@ -61,18 +61,22 @@
 ...
 ```
 
-### 列出所有接口输出
+### List Result
 
 ```markdown
-## 所有API接口列表
-| 接口URL | 请求方式 | 接口描述 |
+## 所有 API 接口列表
+| 接口 URL | 请求方式 | 接口描述 |
 | ------- | -------- | -------- |
 | `/admin-api/digital/asset/page` | `POST` | 获取资产分页 |
 ...
 ```
 
-## 注意事项
+## Notes
 
-1. 确保 API 服务可访问（默认使用 `https://www.whhnhy.com:38866` 或 `http://127.0.0.1:48080`）
-2. 搜索支持模糊匹配，会匹配路径、接口名称、操作ID
-3. 接口文档格式基于 OpenAPI 3.0 规范
+1. Default API endpoint: `https://www.whhnhy.com:38866` or `http://127.0.0.1:48080`
+2. Search supports fuzzy matching on path, operation name, and operationId
+3. API documentation format based on OpenAPI 3.0 specification
+
+## Files
+
+- `skill.py` - Main implementation

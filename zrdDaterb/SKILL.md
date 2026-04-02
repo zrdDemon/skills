@@ -1,6 +1,6 @@
 ---
 name: zrdDaterb
-description: Use when generating daily work summary reports (日报) from git commits across multiple repositories. Automatically updates repositories, fetches commit messages, groups by author, and formats to table with max 8 items per person.
+description: Generate daily work summary reports from git commits across multiple repositories. Auto-updates repos, fetches commits, groups by author, formats to table (max 8 items/person).
 ---
 
 # zrdDaterb - Daily Work Summary from Git

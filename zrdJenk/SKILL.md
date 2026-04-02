@@ -1,6 +1,6 @@
 ---
 name: zrdJenk
-description: Jenkins 构建触发工具。用于触发 Jenkins 项目的构建任务，支持动态传入项目名称和分支参数。
+description: Jenkins build trigger tool. Dynamically triggers Jenkins jobs with configurable project name and branch parameters.
 ---
 
 # ZRD Jenkins 构建工具
